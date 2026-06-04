@@ -35,12 +35,10 @@ function getClient(region: string, config: LhClientConfig): any {
 
 export function createApi(config: LhClientConfig) {
   return {
+    // describeRegions 不需要特定 region，用 ap-guangzhou 做默认值
+    // 但复用缓存逻辑，第一次创建后后续调用走缓存
     async describeRegions() {
-      const client = new LhClient({
-        credential: { secretId: config.secretId, secretKey: config.secretKey },
-        region: 'ap-guangzhou',
-        profile: { httpProfile: { endpoint: 'lighthouse.tencentcloudapi.com' } },
-      });
+      const client = getClient('ap-guangzhou', config);
       return client.DescribeRegions({});
     },
 

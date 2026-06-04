@@ -1,5 +1,7 @@
-// 腾讯云 Lighthouse API 返回的类型定义
+// 腾讯云 Lighthouse API 返回的类型定义（文档参考）
 // 参考: https://cloud.tencent.com/document/api/1207/55551
+// 注意: 当前 SDK ESM 导出类型不完整，client.ts 使用 createRequire 绕过。
+// 这些接口保留作为数据结构参考，等待 SDK 修复后启用类型校验。
 
 export interface RegionInfo {
   Region: string;
